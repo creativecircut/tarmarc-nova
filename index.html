@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tarmac Nova</title>
+<meta name="claude:search" content="A 3D circuit racing simulator. Pick a sports, super, GT or formula car and race three computer drivers using keyboard, controller or a touch steering wheel and pedals, with automatic or manual gears.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{--s:1;--o:.85;--lift:0px}
+html,body{margin:0;height:100%;overflow:hidden;background:#101c2c;color:#fff;font:600 16px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block}
+button{font:inherit;color:#fff;background:#24364f;border:2px solid #fff5;border-radius:8px;padding:8px 10px}
+.box{position:fixed;background:#101c2ccc;padding:8px 14px;border-left:4px solid #ffcc33;font-variant-numeric:tabular-nums}
+#info{left:10px;top:10px}
+#map{position:fixed;right:10px;top:10px;width:120px;height:120px}
+#bar{position:fixed;left:10px;top:122px;display:flex;flex-wrap:wrap;gap:6px;max-width:250px;font-size:13px}
+#dash{left:50%;transform:translateX(-50%);bottom:10px;text-align:center;white-space:nowrap}
+.touch #dash{bottom:calc(var(--lift) + 200px)}
+#spd{font-size:36px}#rev{height:5px;width:0}
+#msg{position:fixed;top:30%;width:100%;text-align:center;font-size:42px;text-shadow:0 3px 12px #000;pointer-events:none}
+#touch{display:none}.touch #touch{display:block}
+.side{position:fixed;bottom:calc(var(--lift) + 10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:flex-end;opacity:var(--o);transform:scale(var(--s))}
+#lwrap,.swap #rwrap{left:8px;right:auto;transform-origin:bottom left}
+#rwrap,.swap #lwrap{right:8px;left:auto;transform-origin:bottom right}
+#touch button,#wheel,.pedal{touch-action:none}
+#wheel{width:136px;height:136px;box-sizing:border-box;border-radius:50%;border:16px solid #24364f;outline:2px solid #fff8;background:linear-gradient(#ffcc33,#ffcc33) center top/8px 30px no-repeat,linear-gradient(#24364f,#24364f) center/100% 16px no-repeat}
+#arrows{display:none;gap:8px}#arrows button{width:66px;height:66px;border-radius:50%}
+.buttons #wheel{display:none}.buttons #arrows{display:flex}
+#extra{display:flex;flex-direction:column;gap:6px;width:60px}#extra button{height:44px;padding:0}
+#shift{display:none;flex-direction:column;gap:6px}.manual #shift{display:flex}
+.pedal{width:62px;height:130px;border:2px solid #fff8;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:linear-gradient(to top,#ffcc33aa calc(var(--v,0)*100%),#101c2cbb 0)}
+#garage,#opts{position:fixed;left:0;right:0;max-height:55%;overflow:auto;touch-action:pan-y;background:#101c2cee;padding:8px 12px}
+#garage{bottom:0;border-top:4px solid #ffcc33}#opts{top:0;border-bottom:4px solid #ffcc33;z-index:2}
+#garage div{display:flex;gap:8px;align-items:center;margin:4px 0}#garage div b{width:80px}
+#garage button.on{border-color:#ffcc33}#garage #go{background:#ffcc33;color:#101c2c}
+#garage p{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-weight:400}
+#opts label{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:440px;margin:6px 0}#opts input{touch-action:pan-x}
+.menu #info,.menu #map,.menu #dash,.menu #touch,.menu #cam,.menu #cars,.menu #aid,.opts #garage{display:none}
+.menu.touch.opts #touch{display:block}
+</style></head><body>
+<div id="info" class="box"></div><canvas id="map" width="240" height="240"></canvas>
+<div id="dash" class="box"><div id="spd">0</div><div id="gear">km/h</div><div id="rev"></div></div>
+<div id="msg"></div>
+<div id="bar"><button id="ctl">Controls</button><button id="gfx">Graphics</button><button id="cam">View</button><button id="cars">Cars</button><button id="aid">Assists: on</button></div>
+<div id="touch">
+<div class="side" id="lwrap"><div id="wheel"></div><div id="arrows"><button data-k="left">◀</button><button data-k="right">▶</button></div></div>
+<div class="side" id="rwrap"><div id="extra"><div id="shift"><button data-k="up">+</button><button data-k="down">−</button></div><button data-k="hand">Hand</button></div><div class="pedal" data-p="brake">Brake</div><div class="pedal" data-p="gas">Gas</div></div>
+</div>
+<div id="garage"></div><div id="opts" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="graphics.js"></script>
+<script src="cars.js"></script>
+<script src="physics.js"></script>
+<script src="controls.js"></script>
+<script src="game.js"></script>
+</body></html>
